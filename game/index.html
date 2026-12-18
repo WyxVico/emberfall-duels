@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a three-lane card duel</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="embers" aria-hidden="true"></div>
+
+  <!-- ======= duel table ======= -->
+  <main id="table" aria-label="Emberfall Duels table">
+    <header id="topbar">
+      <section class="hero enemy-hero" id="enemy-hero" title="Captain Mara">
+        <div class="portrait mara" aria-hidden="true"><span class="portrait-face">M</span><span class="portrait-hat"></span></div>
+        <div class="hero-meta">
+          <div class="hero-name">Captain Mara <span class="hero-tag">AI opponent</span></div>
+          <div class="hp-row"><span class="hp-heart">&#10084;</span><strong class="hp-num" id="enemy-hp">30</strong>
+            <span class="hp-bar"><span class="hp-fill enemy-fill" id="enemy-hp-fill"></span></span>
+            <span class="shield-chip" id="enemy-shield" hidden></span></div>
+          <div class="intent" id="enemy-intent">Mara is studying your lanes…</div>
+        </div>
+      </section>
+
+      <section id="enemy-hand-wrap" aria-label="Opponent hand">
+        <div id="enemy-hand"></div>
+        <div class="hand-caption" id="enemy-hand-caption">Mara's hand</div>
+      </section>
+
+      <section id="match-meta">
+        <div class="meta-title">EMBERFALL</div>
+        <div class="meta-row"><span>Round</span><strong id="round-num">1</strong></div>
+        <div class="meta-row"><span>Score</span><strong id="score-line">You 0 · Mara 0</strong></div>
+        <div class="meta-buttons">
+          <button id="help-btn" class="icon-btn" title="How to play (H)">?</button>
+          <button id="mute-btn" class="icon-btn" title="Sound on/off (M)">&#9836;</button>
+          <button id="restart-btn" class="icon-btn" title="Restart duel (R)">&#8635;</button>
+        </div>
+      </section>
+    </header>
+
+    <section id="board-wrap">
+      <aside id="log-panel">
+        <h2>Duel log</h2>
+        <ol id="log"></ol>
+        <div id="resonance-box">
+          <h3>Resonance</h3>
+          <p id="resonance-text">Play two cards of one element in a turn: the second costs 1 less.</p>
+        </div>
+      </aside>
+
+      <section id="lanes" aria-label="Three lanes"></section>
+
+      <aside id="side-panel">
+        <div class="pile" id="enemy-pile"><div class="pile-card back"></div><span id="enemy-deck-count">Deck 19</span></div>
+        <div id="turn-banner">Your turn</div>
+        <button id="end-turn">End Turn<br><small>Space</small></button>
+        <div id="hint-bar">Pick a glowing card, then a lane.</div>
+        <div class="pile" id="player-pile"><div class="pile-card back player-back"></div><span id="player-deck-count">Deck 19</span></div>
+      </aside>
+    </section>
+
+    <footer id="bottombar">
+      <section class="hero player-hero" id="player-hero">
+        <div class="portrait you" aria-hidden="true"><span class="portrait-face">Y</span><span class="portrait-hat"></span></div>
+        <div class="hero-meta">
+          <div class="hero-name">You <span class="hero-tag" id="deck-tag">Ember deck</span></div>
+          <div class="hp-row"><span class="hp-heart">&#10084;</span><strong class="hp-num" id="player-hp">30</strong>
+            <span class="hp-bar"><span class="hp-fill player-fill" id="player-hp-fill"></span></span>
+            <span class="shield-chip" id="player-shield" hidden></span></div>
+          <div class="energy-row" id="energy-row" title="Energy refills each round and grows to 8"></div>
+          <div class="hero-stats" id="player-stats"></div>
+        </div>
+      </section>
+      <section id="player-hand" aria-label="Your hand"></section>
+    </footer>
+  </main>
+
+  <!-- ======= title screen ======= -->
+  <section id="title-screen" class="overlay">
+    <div class="title-inner">
+      <div class="title-kicker">A THREE-LANE CARD DUEL</div>
+      <h1>Emberfall<br><span>Duels</span></h1>
+      <p class="title-sub">Command Ember, Tide and Grove across three lanes.<br>
+      Out-read Captain Mara, chain <strong>Resonance</strong>, and bring her lantern down.</p>
+      <div id="title-cards" aria-hidden="true"></div>
+      <div class="choice-label">Choose your deck</div>
+      <div class="choice-row" id="deck-choices"></div>
+      <div class="choice-label">Captain Mara's strength</div>
+      <div class="choice-row small" id="difficulty-choices"></div>
+      <button id="start-btn">Start Duel</button>
+      <div class="title-rules">
+        <span><b>1–7</b> pick a card</span><span><b>Q W E</b> choose a lane</span>
+        <span><b>Click</b> a ready creature to attack</span><span><b>Space</b> end turn</span>
+        <span><b>H</b> help</span><span><b>M</b> sound</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= mulligan / help / end overlays ======= -->
+  <section id="mulligan" class="overlay dim" hidden>
+    <div class="panel">
+      <h2>Your opening hand</h2>
+      <p>Keep it, or shuffle it back and draw five new cards — once only.</p>
+      <div id="mulligan-cards"></div>
+      <div class="panel-buttons">
+        <button id="mulligan-keep" class="primary">Keep hand</button>
+        <button id="mulligan-redraw">Redraw all</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" class="overlay dim" hidden>
+    <div class="panel help-panel">
+      <h2>How Emberfall Duels works</h2>
+      <ul>
+        <li><b>Goal:</b> reduce Captain Mara from 30 life to 0 before she does the same to you.</li>
+        <li><b>Energy:</b> you refill each round; your maximum grows by 1 (up to 8). Card costs are the blue gems.</li>
+        <li><b>Lanes:</b> play a creature into an empty lane (Q / W / E). It attacks the creature opposite it, or Mara herself if that lane is open.</li>
+        <li><b>Ready:</b> creatures wait a round before attacking, unless they have <b>Swift</b>. Glowing creatures can attack — click one.</li>
+        <li><b>Resonance:</b> the second card of the same element each turn costs 1 less. Ember &#9650; burns, Tide &#9679; heals and freezes, Grove &#10047; grows, Star &#10022; is wild.</li>
+        <li><b>Keywords:</b> while a Guard stands, heroes cannot be struck directly — open-lane attackers must fight the Guard instead. Shield eats the first hit, Thorns bites back, Drain heals its hero, Splash singes neighbours, Grow swells each round, Frozen skips an attack.</li>
+        <li><b>Reading Mara:</b> her intent line telegraphs her plan — save removal for her big lane, or race the open one.</li>
+      </ul>
+      <div class="panel-buttons"><button id="help-close" class="primary">Back to the duel</button></div>
+    </div>
+  </section>
+
+  <section id="end-screen" class="overlay dim" hidden>
+    <div class="panel end-panel">
+      <div id="end-kicker">THE LANTERN FALLS</div>
+      <h2 id="end-title">VICTORY</h2>
+      <div id="end-stars" aria-hidden="true"></div>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <div class="panel-buttons">
+        <button id="rematch-btn" class="primary">Rematch</button>
+        <button id="change-deck-btn">Change deck</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="fx-layer" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
