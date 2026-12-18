@@ -214,7 +214,7 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes dying { to { transform: scale(.6) rotate(9deg); opacity: 0; filter: grayscale(1); } }
 
 /* ---------- player hand ---------- */
-#player-hand { flex: 1; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 14px; }
+#player-hand { flex: 1; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 34px; }
 .hand-card { margin: 0 -13px; transform-origin: 50% 130%; }
 .hand-card .card { width: 146px; height: 196px; }
 .hand-card.playable { cursor: pointer; }

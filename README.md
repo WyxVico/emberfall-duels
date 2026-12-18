@@ -4,7 +4,9 @@
 [![rank](https://make.fun/badge/best-card-game-20261218-0000/WyxVico/emberfall-duels/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard)
 [![reward](https://make.fun/badge/best-card-game-20261218-0000/WyxVico/emberfall-duels/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
 
-**Emberfall Duels** — a complete three-lane card duel against Captain Mara,
+**Emberfall Duels** — 20 illustrated cards, 3 decks, 4 elements, 10 keywords,
+3 difficulties, one telegraphed AI rival: a complete three-lane card duel
+against Captain Mara,
 played offline in a desktop browser from static files. Pick one of three
 decks (▲ Ember Rush, ● Tide Control, ✿ Grove Growth, with ✦ Star cards as
 wild spice), mulligan your opening hand, then fight across the West, Centre
